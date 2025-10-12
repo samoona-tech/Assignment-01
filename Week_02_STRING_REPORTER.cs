@@ -1,0 +1,35 @@
+﻿using System;
+
+Console.Write("Full name: ");
+string? fullNameIn = Console.ReadLine();
+
+Console.Write("City: ");
+string? cityIn = Console.ReadLine();
+
+if (string.IsNullOrWhiteSpace(fullNameIn) || string.IsNullOrWhiteSpace(cityIn))
+{
+    Console.WriteLine("Both name and city are required.");
+    return;
+}
+
+string fullName = fullNameIn.Trim();
+string city = cityIn.Trim();
+
+string[] parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+char firstInitial = char.ToUpperInvariant(parts[0][0]);
+char lastInitial = (parts.Length > 1)
+    ? char.ToUpperInvariant(parts[^1][0])
+    : '_';
+
+string initials = (lastInitial == '_')
+    ? $"{firstInitial}."
+    : $"{firstInitial}.{lastInitial}.";
+
+int nameLength = fullName.Length;
+
+string id = $"{city.ToUpperInvariant()}_{firstInitial}{(lastInitial == '_' ? "" : lastInitial.ToString())}_{nameLength}";
+
+Console.WriteLine($"Hello, {fullName} ({initials}) from {city}");
+Console.WriteLine($"ID: {id}");
+Console.WriteLine($"Name Length: {nameLength}");
